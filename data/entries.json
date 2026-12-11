@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-11",
-  "count": 33,
+  "count": 32,
   "entries": [
     {
       "name": "Google AI Studio（Gemini API 免费档）",
@@ -10,7 +10,8 @@
       "url": "https://aistudio.google.com",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "免绑卡开 key；免费档数据可能用于改进产品，敏感内容勿走"
+      "note": "免绑卡开 key；免费档数据可能用于改进产品，敏感内容勿走",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/"
     },
     {
       "name": "OpenRouter 免费模型",
@@ -20,7 +21,8 @@
       "url": "https://openrouter.ai/models",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "注册免绑卡；免费模型清单经常轮换，以站内实时列表为准"
+      "note": "注册免绑卡；免费模型清单经常轮换，以站内实时列表为准",
+      "base_url": "https://openrouter.ai/api/v1"
     },
     {
       "name": "Hugging Face Spaces / ZeroGPU",
@@ -100,7 +102,8 @@
       "url": "https://fish.audio",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "配音须用导演台情绪标签；免费通道限额以站内为准"
+      "note": "配音须用导演台情绪标签；免费通道限额以站内为准",
+      "base_url": "https://api.fish.audio"
     },
     {
       "name": "HeyGen Turbo Free 配音",
@@ -110,7 +113,8 @@
       "url": "https://www.heygen.com",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "默认付费模型额度不足时走此通道；免费次数有限"
+      "note": "默认付费模型额度不足时走此通道；免费次数有限",
+      "base_url": "https://api.heygen.com"
     },
     {
       "name": "超算互联网 SCNet",
@@ -130,7 +134,8 @@
       "url": "https://console.groq.com",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额，注册免绑卡为社区共识口径"
+      "note": "未独立核实最新限额，注册免绑卡为社区共识口径",
+      "base_url": "https://api.groq.com/openai/v1"
     },
     {
       "name": "Cerebras API 免费档",
@@ -140,17 +145,19 @@
       "url": "https://cloud.cerebras.ai",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额"
+      "note": "未独立核实最新限额",
+      "base_url": "https://api.cerebras.ai/v1"
     },
     {
       "name": "GitHub Models",
       "cat": "API额度",
       "quota": "GitHub 账号免费试用多家模型 API（限速）",
       "card": "none",
-      "url": "https://github.com/marketplace/models",
+      "url": "https://github.com/marketplace?type=models",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额"
+      "note": "未独立核实最新限额；旧入口 marketplace/models 已 404，2026-12-11 探活发现并修正",
+      "base_url": "https://models.github.ai/inference"
     },
     {
       "name": "硅基流动 SiliconFlow",
@@ -160,7 +167,8 @@
       "url": "https://siliconflow.cn",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新赠额；国内平台须实名"
+      "note": "未独立核实最新赠额；国内平台须实名",
+      "base_url": "https://api.siliconflow.cn/v1"
     },
     {
       "name": "智谱 GLM 免费模型",
@@ -170,7 +178,8 @@
       "url": "https://open.bigmodel.cn",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新免费清单；国内平台须实名"
+      "note": "未独立核实最新免费清单；国内平台须实名",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4"
     },
     {
       "name": "魔搭 ModelScope 免费推理",
@@ -180,7 +189,8 @@
       "url": "https://modelscope.cn",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额；国内平台须实名"
+      "note": "未独立核实最新限额；国内平台须实名",
+      "base_url": "https://api-inference.modelscope.cn/v1"
     },
     {
       "name": "TRAE 中国版 MiniMax-M4 限免",
@@ -230,7 +240,8 @@
       "url": "https://linux.do/t/topic/3339198",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "社区帖线索，未独立核实绑卡要求，领取前看清试用转付费条款"
+      "note": "社区帖线索，未独立核实绑卡要求，领取前看清试用转付费条款",
+      "risk": "绑卡要求未核实；试用转付费条款领取前看清"
     },
     {
       "name": "ChatGPT Plus 0 元试用一个月",
@@ -240,7 +251,8 @@
       "url": "https://chatgpt.com",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "绑卡类：须绑支付方式过验证，试用到期自动扣费，记得提前取消；资格因账号而异"
+      "note": "绑卡类：须绑支付方式过验证，试用到期自动扣费，记得提前取消；资格因账号而异",
+      "risk": "须绑支付方式过验证；虚拟卡通过率未核实；试用到期自动扣费，提前取消"
     },
     {
       "name": "ola.cv 免费 .cv 域名首年",
@@ -250,7 +262,8 @@
       "url": "https://ola.cv",
       "verified": "2026-12-09",
       "status": "alive",
-      "note": "实测下单 $0、无绑卡无实名；续费 $10/年，自动续费开关记得关"
+      "note": "实测下单 $0、无绑卡无实名；续费 $10/年，自动续费开关记得关",
+      "edge": true
     },
     {
       "name": "netcup EOS 免费云",
@@ -260,17 +273,8 @@
       "url": "https://www.netcup.com",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "绑卡类：注册验卡是死结，没实体卡的别折腾；适合当发帖素材"
-    },
-    {
-      "name": "SandBase 免费 DeepSeek V4.1 Flash",
-      "cat": "API额度",
-      "quota": "免费调用 DeepSeek V4.1 Flash，不用绑卡（社区帖口径）",
-      "card": "none",
-      "url": "https://www.nodeloc.com/t/121667",
-      "verified": "2026-12-10",
-      "status": "alive",
-      "note": "未独立核实；新站小额，勿囤余额"
+      "note": "绑卡类：注册验卡是死结，没实体卡的别折腾；适合当发帖素材",
+      "risk": "注册验卡严格，虚拟卡基本过不了（实测死结）；需实体卡"
     },
     {
       "name": "115 网盘周年庆免费空间",
@@ -280,7 +284,8 @@
       "url": "https://www.v2ex.com/t/1263466",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实到账规格，活动期有限"
+      "note": "未独立核实到账规格，活动期有限",
+      "edge": true
     },
     {
       "name": "Apple TV+ 免费一个月",
@@ -290,7 +295,9 @@
       "url": "https://linux.do/t/topic/3339870",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "绑卡类：Apple ID 试用通常须绑支付方式，到期前取消"
+      "note": "绑卡类：Apple ID 试用通常须绑支付方式，到期前取消",
+      "risk": "须绑 Apple ID 支付方式；试用到期自动扣费，提前取消",
+      "edge": true
     },
     {
       "name": "Codex 美加大学生 $100 额度",
@@ -310,7 +317,8 @@
       "url": "https://aws.amazon.com/free",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "绑卡类：须绑卡验证，超额真扣费，用量告警必开"
+      "note": "绑卡类：须绑卡验证，超额真扣费，用量告警必开",
+      "risk": "须绑卡验证，虚拟卡通过率未核实；超额真扣费，用量告警必开"
     },
     {
       "name": "Google Cloud $300 试用赠金",
@@ -320,7 +328,8 @@
       "url": "https://cloud.google.com/free",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "绑卡类：须绑卡验证；2026-11 起新试用排除 Vertex AI，领前看清条款"
+      "note": "绑卡类：须绑卡验证；2026-11 起新试用排除 Vertex AI，领前看清条款",
+      "risk": "须绑卡验证，虚拟卡/国内卡通过率未核实；试用转付费与超额扣费看清条款"
     },
     {
       "name": "Oracle Cloud Always Free",
@@ -330,7 +339,8 @@
       "url": "https://www.oracle.com/cloud/free",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "绑卡类：注册验卡严格，国内卡通过率低"
+      "note": "绑卡类：注册验卡严格，国内卡通过率低",
+      "risk": "注册验卡严格，国内卡通过率低；Always Free 超额资源会扣费"
     }
   ]
 }
