@@ -1,0 +1,39 @@
+name: link-check
+on:
+  schedule:
+    - cron: "17 2 * * *" # 每日 UTC 02:17（北京时间 10:17）
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 探活入口链接
+        id: check
+        run: |
+          set +e
+          python3 scripts/check_links.py > /tmp/result.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat /tmp/result.json
+      - name: 有硬失败则开 Issue
+        if: steps.check.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'EOF' > /tmp/body.md
+          import json
+          r = json.load(open("/tmp/result.json"))
+          print("每日探活发现以下入口链接硬失败（404/5xx/连接错误），请人工确认是否下架或更新：\n")
+          for b in r["bad"]:
+              print(f"- {b['name']}：{b['url']}（{b['code'] or b['error']}）")
+          print(f"\n正常 {r['ok']} 条；反爬/需登录（403 等，未判死）{len(r['soft'])} 条。")
+          EOF
+          existing=$(gh issue list --label dead-entry --state open --search "每日探活" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file /tmp/body.md
+          else
+            gh issue create --title "[探活] 每日链接检查发现失效入口" --label dead-entry --body-file /tmp/body.md
+          fi
