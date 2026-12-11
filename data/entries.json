@@ -1,0 +1,336 @@
+{
+  "updated": "2026-12-11",
+  "count": 33,
+  "entries": [
+    {
+      "name": "Google AI Studio（Gemini API 免费档）",
+      "cat": "API额度",
+      "quota": "Gemini 系列模型免费层限额调用，含 Decisions API 输出 token 0 元（约 200 RPM/日 1 万次，官方博客 2026-11-11）",
+      "card": "none",
+      "url": "https://aistudio.google.com",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "免绑卡开 key；免费档数据可能用于改进产品，敏感内容勿走"
+    },
+    {
+      "name": "OpenRouter 免费模型",
+      "cat": "API额度",
+      "quota": "站内标 :free 的模型免费调用（有日限额，充值后限额提升）",
+      "card": "none",
+      "url": "https://openrouter.ai/models",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "注册免绑卡；免费模型清单经常轮换，以站内实时列表为准"
+    },
+    {
+      "name": "Hugging Face Spaces / ZeroGPU",
+      "cat": "算力",
+      "quota": "免费账号 ZeroGPU 每日约 5 分钟 GPU 时长（实测口径），大量公开 Space 免费用",
+      "card": "none",
+      "url": "https://huggingface.co/spaces",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "免绑卡；ZeroGPU 时长按账号与时段浮动"
+    },
+    {
+      "name": "Kaggle GPU",
+      "cat": "算力",
+      "quota": "T4 x2 每周 30 小时 GPU + TPU 每周 20 小时（手机验证后）",
+      "card": "none",
+      "url": "https://www.kaggle.com",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "免绑卡，需手机号验证；适合干净的训练/推理活"
+    },
+    {
+      "name": "Cloudflare Workers / Pages / R2 免费档",
+      "cat": "云服务",
+      "quota": "Workers 每日 10 万请求、Pages 免费托管、R2 10GB 存储等免费层",
+      "card": "none",
+      "url": "https://www.cloudflare.com",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "免绑卡开户；超额部分才计费，注意用量告警"
+    },
+    {
+      "name": "Altare 免费云",
+      "cat": "云服务",
+      "quota": "免费池约 4 GiB 内存 / 125% CPU / 20 GiB 盘的容器机，签到攒 Bolts 扩容",
+      "card": "none",
+      "url": "https://altare.cloud",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "免绑卡；平台曾无公告清零免费 Bolts，领到当天花"
+    },
+    {
+      "name": "Enzonic 免费应用服",
+      "cat": "云服务",
+      "quota": "免费 Python/Node 应用容器（512MB/1核/1端口）或 Minecraft 服，面板每周访问续命",
+      "card": "none",
+      "url": "https://enzonic.com",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "免绑卡实测领到；禁脚本保活/探针，落点自动分配不可指定"
+    },
+    {
+      "name": "Tailscale 免费版",
+      "cat": "云服务",
+      "quota": "6 个用户、个人设备不限量、50 个 tagged resources、每月 1000 分钟临时资源",
+      "card": "none",
+      "url": "https://tailscale.com/pricing",
+      "verified": "2026-12-07",
+      "status": "alive",
+      "note": "官网定价页实核；组自己的内网够用"
+    },
+    {
+      "name": "URnetwork 免费档",
+      "cat": "云服务",
+      "quota": "1 个在用托管住宅代理（HTTPS），位置可选国家/城市",
+      "card": "none",
+      "url": "https://urnetwork.com",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "免费档 2026-12 由 5 个代理降为 1 个；出口同城漂移，注册会话别拖长"
+    },
+    {
+      "name": "Fish Audio s3-pro-free",
+      "cat": "API额度",
+      "quota": "免费 API 通道出 TTS 音频，API 余额为 0 时直调仍可出音频（实测）",
+      "card": "none",
+      "url": "https://fish.audio",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "配音须用导演台情绪标签；免费通道限额以站内为准"
+    },
+    {
+      "name": "HeyGen Turbo Free 配音",
+      "cat": "API额度",
+      "quota": "有限免费 TTS 通道（heygen-voice-1-turbo-free），克隆音色可用",
+      "card": "none",
+      "url": "https://www.heygen.com",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "默认付费模型额度不足时走此通道；免费次数有限"
+    },
+    {
+      "name": "超算互联网 SCNet",
+      "cat": "API额度",
+      "quota": "每日 30M Token（限指定模型）+ 新人 1 亿 Token + 新人每日 3 条免费视频生成",
+      "card": "none",
+      "url": "https://www.scnet.cn",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "须实名认证；每日额度锁客户端内、不能导出 key"
+    },
+    {
+      "name": "Groq API 免费档",
+      "cat": "API额度",
+      "quota": "Llama 等开源模型免费层限速调用",
+      "card": "none",
+      "url": "https://console.groq.com",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实最新限额，注册免绑卡为社区共识口径"
+    },
+    {
+      "name": "Cerebras API 免费档",
+      "cat": "API额度",
+      "quota": "免费层高速推理限额调用",
+      "card": "none",
+      "url": "https://cloud.cerebras.ai",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实最新限额"
+    },
+    {
+      "name": "GitHub Models",
+      "cat": "API额度",
+      "quota": "GitHub 账号免费试用多家模型 API（限速）",
+      "card": "none",
+      "url": "https://github.com/marketplace/models",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实最新限额"
+    },
+    {
+      "name": "硅基流动 SiliconFlow",
+      "cat": "API额度",
+      "quota": "注册送体验额度，开源模型 API 聚合",
+      "card": "none",
+      "url": "https://siliconflow.cn",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实最新赠额；国内平台须实名"
+    },
+    {
+      "name": "智谱 GLM 免费模型",
+      "cat": "API额度",
+      "quota": "GLM-4-Flash 等小模型长期免费调用",
+      "card": "none",
+      "url": "https://open.bigmodel.cn",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实最新免费清单；国内平台须实名"
+    },
+    {
+      "name": "魔搭 ModelScope 免费推理",
+      "cat": "API额度",
+      "quota": "免费推理 API 限额 + 公开 Space 体验",
+      "card": "none",
+      "url": "https://modelscope.cn",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实最新限额；国内平台须实名"
+    },
+    {
+      "name": "TRAE 中国版 MiniMax-M4 限免",
+      "cat": "限时窗口",
+      "quota": "2026-12-09 至 12-16 新注册账号登录桌面端限时免费使用 MiniMax-M4",
+      "card": "none",
+      "url": "https://forum.trae.cn/t/topic/610660",
+      "verified": "2026-12-09",
+      "status": "alive",
+      "note": "官方社区帖核实；客户端内额度，不能导出 key"
+    },
+    {
+      "name": "Qoder MiniMax M4 每日免费",
+      "cat": "限时窗口",
+      "quota": "2026-12-08 至 12-12 新注册用户与付费个人用户每日免费 M4 额度（0× 计费、每日重置）",
+      "card": "none",
+      "url": "https://docs.qoder.com/events/minimax-m4-discount",
+      "verified": "2026-12-09",
+      "status": "alive",
+      "note": "官方活动页核实；每日额度数值未公布，客户端内使用"
+    },
+    {
+      "name": "SubQ Savant 注册送 $15",
+      "cat": "限时窗口",
+      "quota": "注册送 $15 credit，免费时段至 2026-12-13；4M 上下文推理模型 subq-savant-1.4",
+      "card": "none",
+      "url": "https://subquadratic.ai",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "实测注册到账、全程未绑卡；官网地址以搜索 Subquadratic 为准"
+    },
+    {
+      "name": "Merry Shipmas 黑客松送 $100 OpenAI 额度",
+      "cat": "限时窗口",
+      "quota": "2026-12-12 至 12-19 线上黑客松，报名参加者每人 $100 OpenAI API 额度，不抽奖不限名次",
+      "card": "none",
+      "url": "https://linux.do/t/topic/3321690",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "官网说法双源佐证；额度发放方式/到账截至核实日无人确认，带活口"
+    },
+    {
+      "name": "Gemini Team Standard 免费试用一个月",
+      "cat": "限时窗口",
+      "quota": "官方团队版免费试用 1 个月，权益约等于 Google AI Pro",
+      "card": "unknown",
+      "url": "https://linux.do/t/topic/3339198",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "社区帖线索，未独立核实绑卡要求，领取前看清试用转付费条款"
+    },
+    {
+      "name": "ChatGPT Plus 0 元试用一个月",
+      "cat": "限时窗口",
+      "quota": "部分账号出现 0 元试用 Plus 1 个月资格",
+      "card": "card",
+      "url": "https://chatgpt.com",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "绑卡类：须绑支付方式过验证，试用到期自动扣费，记得提前取消；资格因账号而异"
+    },
+    {
+      "name": "ola.cv 免费 .cv 域名首年",
+      "cat": "域名",
+      "quota": "优惠码 HAXIN26 首单 0 元注册一年 .cv 域名，可托管 Cloudflare",
+      "card": "none",
+      "url": "https://ola.cv",
+      "verified": "2026-12-09",
+      "status": "alive",
+      "note": "实测下单 $0、无绑卡无实名；续费 $10/年，自动续费开关记得关"
+    },
+    {
+      "name": "netcup EOS 免费云",
+      "cat": "云服务",
+      "quota": "新云平台亲友测试免费机（社区实测有 4h16g 规格与测试额度说法）",
+      "card": "card",
+      "url": "https://www.netcup.com",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "绑卡类：注册验卡是死结，没实体卡的别折腾；适合当发帖素材"
+    },
+    {
+      "name": "SandBase 免费 DeepSeek V4.1 Flash",
+      "cat": "API额度",
+      "quota": "免费调用 DeepSeek V4.1 Flash，不用绑卡（社区帖口径）",
+      "card": "none",
+      "url": "https://www.nodeloc.com/t/121667",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "未独立核实；新站小额，勿囤余额"
+    },
+    {
+      "name": "115 网盘周年庆免费空间",
+      "cat": "云服务",
+      "quota": "周年庆活动免费领长期空间（社区实测有人领到 60T）",
+      "card": "none",
+      "url": "https://www.v2ex.com/t/1263466",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "未独立核实到账规格，活动期有限"
+    },
+    {
+      "name": "Apple TV+ 免费一个月",
+      "cat": "限时窗口",
+      "quota": "免费试用 1 个月，随时可取消",
+      "card": "card",
+      "url": "https://linux.do/t/topic/3339870",
+      "verified": "2026-12-11",
+      "status": "alive",
+      "note": "绑卡类：Apple ID 试用通常须绑支付方式，到期前取消"
+    },
+    {
+      "name": "Codex 美加大学生 $100 额度",
+      "cat": "限时窗口",
+      "quota": "美加在读大学生认证后领 $100 Codex 额度",
+      "card": "none",
+      "url": "https://www.nodeloc.com/t/121650",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "须学生身份认证，未独立核实"
+    },
+    {
+      "name": "AWS 新用户赠金",
+      "cat": "云服务",
+      "quota": "新账号赠金（社区口径 $200 级别）+ Lightsail 等免费试用",
+      "card": "card",
+      "url": "https://aws.amazon.com/free",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "绑卡类：须绑卡验证，超额真扣费，用量告警必开"
+    },
+    {
+      "name": "Google Cloud $300 试用赠金",
+      "cat": "云服务",
+      "quota": "新用户 $300 试用赠金（Vertex AI 等服务有排除项）",
+      "card": "card",
+      "url": "https://cloud.google.com/free",
+      "verified": "2026-12-08",
+      "status": "alive",
+      "note": "绑卡类：须绑卡验证；2026-11 起新试用排除 Vertex AI，领前看清条款"
+    },
+    {
+      "name": "Oracle Cloud Always Free",
+      "cat": "云服务",
+      "quota": "永久免费 ARM 实例等 Always Free 资源",
+      "card": "card",
+      "url": "https://www.oracle.com/cloud/free",
+      "verified": "2026-12-10",
+      "status": "alive",
+      "note": "绑卡类：注册验卡严格，国内卡通过率低"
+    }
+  ]
+}
