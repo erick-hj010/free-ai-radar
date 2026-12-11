@@ -15,10 +15,10 @@
 | Hugging Face Spaces / ZeroGPU | 免费账号 ZeroGPU 每日约 5 分钟 GPU 时长（实测口径），大量公开 Space 免费用 | 算力 | 2026-12-11 | [领取](https://huggingface.co/spaces) |
 | Kaggle GPU | T4 x2 每周 30 小时 GPU + TPU 每周 20 小时（手机验证后） | 算力 | 2026-12-11 | [领取](https://www.kaggle.com) |
 | Cloudflare Workers / Pages / R2 免费档 | Workers 每日 10 万请求、Pages 免费托管、R2 10GB 存储等免费层 | 云服务 | 2026-12-11 | [领取](https://www.cloudflare.com) |
-| Altare 免费云 | 免费池约 4 GiB 内存 / 125% CPU / 20 GiB 盘的容器机，签到攒 Bolts 扩容 | 云服务 | 2026-12-11 | [领取](https://altare.cloud) |
+| Altare 免费云 | 免费池约 4 GiB 内存 / 125% CPU / 20 GiB 盘的容器机，签到攒 Bolts 扩容 | 云服务 | 2026-12-11 | [领取](https://altare.gg) |
 | Enzonic 免费应用服 | 免费 Python/Node 应用容器（512MB/1核/1端口）或 Minecraft 服，面板每周访问续命 | 云服务 | 2026-12-08 | [领取](https://enzonic.com) |
 | Tailscale 免费版 | 6 个用户、个人设备不限量、50 个 tagged resources、每月 1000 分钟临时资源 | 云服务 | 2026-12-07 | [领取](https://tailscale.com/pricing) |
-| URnetwork 免费档 | 1 个在用托管住宅代理（HTTPS），位置可选国家/城市 | 云服务 | 2026-12-08 | [领取](https://urnetwork.com) |
+| URnetwork 免费档 | 1 个在用托管住宅代理（HTTPS），位置可选国家/城市 | 云服务 | 2026-12-08 | [领取](https://ur.io) |
 | Fish Audio s3-pro-free | 免费 API 通道出 TTS 音频，API 余额为 0 时直调仍可出音频（实测） | API额度 | 2026-12-10 | [领取](https://fish.audio) |
 | HeyGen Turbo Free 配音 | 有限免费 TTS 通道（heygen-voice-1-turbo-free），克隆音色可用 | API额度 | 2026-12-08 | [领取](https://www.heygen.com) |
 | 超算互联网 SCNet | 每日 30M Token（限指定模型）+ 新人 1 亿 Token + 新人每日 3 条免费视频生成 | API额度 | 2026-12-08 | [领取](https://www.scnet.cn) |
