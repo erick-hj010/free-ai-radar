@@ -4,7 +4,8 @@
 README.md 中 <!-- RADAR:START --> 与 <!-- RADAR:END --> 之间为生成区，
 重复运行幂等。GitHub Action 在 entries.json 变更时自动跑本脚本。
 """
-import json, os, sys
+import json, os, sys, time
+CAT_ORDER = {"API额度": 0, "限时窗口": 1, "算力": 2, "云服务": 3, "域名": 4}
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 START, END = "<!-- RADAR:START -->", "<!-- RADAR:END -->"
@@ -22,7 +23,9 @@ def table(entries, cols):
 
 
 def render(data):
-    es = [e for e in data["entries"] if e["status"] == "alive"]
+    today = time.strftime("%Y-%m-%d")
+    es = [e for e in data["entries"] if e["status"] == "alive" and not (e.get("expires") and e["expires"] < today)]
+    es.sort(key=lambda e: (CAT_ORDER.get(e["cat"], 9), [-ord(c) for c in e["verified"]]))
     main = [e for e in es if e["card"] == "none" and not e.get("edge")]
     card = [e for e in es if e["card"] in ("card", "unknown") and not e.get("edge")]
     edge = [e for e in es if e.get("edge")]
@@ -33,6 +36,7 @@ def render(data):
         ("名称", lambda e: e["name"]),
         ("额度", lambda e: e["quota"]),
         ("类型", lambda e: e["cat"]),
+        ("注意", lambda e: e.get("note", "")),
         ("核实日期", lambda e: e["verified"]),
         ("入口", lambda e: f"[领取]({e['url']})"),
     ]))
@@ -57,6 +61,7 @@ def render(data):
             ("名称", lambda e: e["name"]),
             ("额度", lambda e: e["quota"]),
             ("绑卡", lambda e: {"none": "免绑卡", "card": "绑卡", "unknown": "绑卡未核实"}[e["card"]]),
+            ("注意", lambda e: e.get("note", "")),
             ("核实日期", lambda e: e["verified"]),
             ("入口", lambda e: f"[领取]({e['url']})"),
         ]))

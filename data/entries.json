@@ -1,17 +1,19 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "count": 32,
   "entries": [
     {
       "name": "Google AI Studio（Gemini API 免费档）",
       "cat": "API额度",
-      "quota": "Gemini 系列模型免费层限额调用，含 Decisions API 输出 token 0 元（约 200 RPM/日 1 万次，官方博客 2026-11-11）",
+      "quota": "Gemini 系列模型免费层限额调用（具体 RPM/RPD 以 AI Studio 官方限额页为准）",
       "card": "none",
       "url": "https://aistudio.google.com",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "免绑卡开 key；免费档数据可能用于改进产品，敏感内容勿走",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/"
+      "note": "免绑卡开 key；免费档数据可能用于改进产品，敏感内容勿走；限额数字未逐项独立核实，不当承诺转述",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "env_prefix": "GEMINI",
+      "api_style": "openai-compatible"
     },
     {
       "name": "OpenRouter 免费模型",
@@ -22,7 +24,9 @@
       "verified": "2026-12-11",
       "status": "alive",
       "note": "注册免绑卡；免费模型清单经常轮换，以站内实时列表为准",
-      "base_url": "https://openrouter.ai/api/v1"
+      "base_url": "https://openrouter.ai/api/v1",
+      "env_prefix": "OPENROUTER",
+      "api_style": "openai-compatible"
     },
     {
       "name": "Hugging Face Spaces / ZeroGPU",
@@ -52,7 +56,7 @@
       "url": "https://www.cloudflare.com",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "免绑卡开户；超额部分才计费，注意用量告警"
+      "note": "Workers/Pages 免绑卡开户；R2 开通可能要求绑卡验证，以控制台提示为准；超额部分才计费，注意用量告警"
     },
     {
       "name": "Altare 免费云",
@@ -102,8 +106,10 @@
       "url": "https://fish.audio",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "配音须用导演台情绪标签；免费通道限额以站内为准",
-      "base_url": "https://api.fish.audio"
+      "note": "配音须用导演台情绪标签；免费通道限额以站内为准；免费通道为实测口径，非官方长期承诺，随时可能关闭",
+      "base_url": "https://api.fish.audio",
+      "env_prefix": "FISH_AUDIO",
+      "api_style": "proprietary"
     },
     {
       "name": "HeyGen Turbo Free 配音",
@@ -113,8 +119,10 @@
       "url": "https://www.heygen.com",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "默认付费模型额度不足时走此通道；免费次数有限",
-      "base_url": "https://api.heygen.com"
+      "note": "默认付费模型额度不足时走此通道；免费次数有限；免费通道为实测口径，非官方长期承诺，随时可能关闭",
+      "base_url": "https://api.heygen.com",
+      "env_prefix": "HEYGEN",
+      "api_style": "proprietary"
     },
     {
       "name": "超算互联网 SCNet",
@@ -134,8 +142,10 @@
       "url": "https://console.groq.com",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额，注册免绑卡为社区共识口径",
-      "base_url": "https://api.groq.com/openai/v1"
+      "note": "未独立核实最新限额，注册免绑卡为社区共识口径；核实日期为入口核实日，非限额实测日",
+      "base_url": "https://api.groq.com/openai/v1",
+      "env_prefix": "GROQ",
+      "api_style": "openai-compatible"
     },
     {
       "name": "Cerebras API 免费档",
@@ -145,8 +155,10 @@
       "url": "https://cloud.cerebras.ai",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额",
-      "base_url": "https://api.cerebras.ai/v1"
+      "note": "未独立核实最新限额；核实日期为入口核实日，非限额实测日",
+      "base_url": "https://api.cerebras.ai/v1",
+      "env_prefix": "CEREBRAS",
+      "api_style": "openai-compatible"
     },
     {
       "name": "GitHub Models",
@@ -156,8 +168,10 @@
       "url": "https://github.com/marketplace?type=models",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额；旧入口 marketplace/models 已 404，2026-12-11 探活发现并修正",
-      "base_url": "https://models.github.ai/inference"
+      "note": "未独立核实最新限额；旧入口 marketplace/models 已 404，2026-12-11 探活发现并修正；核实日期为入口核实日，非限额实测日",
+      "base_url": "https://models.github.ai/inference",
+      "env_prefix": "GITHUB_MODELS",
+      "api_style": "openai-compatible"
     },
     {
       "name": "硅基流动 SiliconFlow",
@@ -167,8 +181,10 @@
       "url": "https://siliconflow.cn",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新赠额；国内平台须实名",
-      "base_url": "https://api.siliconflow.cn/v1"
+      "note": "未独立核实最新赠额；国内平台须实名；核实日期为入口核实日，非限额实测日",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "env_prefix": "SILICONFLOW",
+      "api_style": "openai-compatible"
     },
     {
       "name": "智谱 GLM 免费模型",
@@ -178,8 +194,10 @@
       "url": "https://open.bigmodel.cn",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新免费清单；国内平台须实名",
-      "base_url": "https://open.bigmodel.cn/api/paas/v4"
+      "note": "未独立核实最新免费清单；国内平台须实名；核实日期为入口核实日，非限额实测日",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "env_prefix": "ZHIPU",
+      "api_style": "openai-compatible"
     },
     {
       "name": "魔搭 ModelScope 免费推理",
@@ -189,8 +207,10 @@
       "url": "https://modelscope.cn",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实最新限额；国内平台须实名",
-      "base_url": "https://api-inference.modelscope.cn/v1"
+      "note": "未独立核实最新限额；国内平台须实名；核实日期为入口核实日，非限额实测日",
+      "base_url": "https://api-inference.modelscope.cn/v1",
+      "env_prefix": "MODELSCOPE",
+      "api_style": "openai-compatible"
     },
     {
       "name": "TRAE 中国版 MiniMax-M4 限免",
@@ -200,7 +220,8 @@
       "url": "https://forum.trae.cn/t/topic/610660",
       "verified": "2026-12-09",
       "status": "alive",
-      "note": "官方社区帖核实；客户端内额度，不能导出 key"
+      "note": "官方社区帖核实；客户端内额度，不能导出 key",
+      "expires": "2026-12-16"
     },
     {
       "name": "Qoder MiniMax M4 每日免费",
@@ -209,8 +230,9 @@
       "card": "none",
       "url": "https://docs.qoder.com/events/minimax-m4-discount",
       "verified": "2026-12-09",
-      "status": "alive",
-      "note": "官方活动页核实；每日额度数值未公布，客户端内使用"
+      "status": "dead",
+      "note": "官方活动页核实；每日额度数值未公布，客户端内使用；活动已于 2026-12-12 结束，2026-12-13 标失效",
+      "expires": "2026-12-12"
     },
     {
       "name": "SubQ Savant 注册送 $15",
@@ -220,7 +242,8 @@
       "url": "https://subquadratic.ai",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "实测注册到账、全程未绑卡；官网地址以搜索 Subquadratic 为准"
+      "note": "实测注册到账、全程未绑卡；官网地址以搜索 Subquadratic 为准；免费时段 2026-12-13 截止，今日最后一天",
+      "expires": "2026-12-13"
     },
     {
       "name": "Merry Shipmas 黑客松送 $100 OpenAI 额度",
@@ -230,7 +253,8 @@
       "url": "https://linux.do/t/topic/3321690",
       "verified": "2026-12-08",
       "status": "alive",
-      "note": "官网说法双源佐证；额度发放方式/到账截至核实日无人确认，带活口"
+      "note": "官网说法双源佐证；额度发放方式/到账截至核实日无人确认，带活口；活动 2026-12-12 至 12-19，报名后额度到账未确认",
+      "expires": "2026-12-19"
     },
     {
       "name": "Gemini Team Standard 免费试用一个月",
@@ -240,7 +264,7 @@
       "url": "https://linux.do/t/topic/3339198",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "社区帖线索，未独立核实绑卡要求，领取前看清试用转付费条款",
+      "note": "[线索帖] 社区帖线索，未独立核实绑卡要求，领取前看清试用转付费条款",
       "risk": "绑卡要求未核实；试用转付费条款领取前看清"
     },
     {
@@ -279,12 +303,12 @@
     {
       "name": "115 网盘周年庆免费空间",
       "cat": "云服务",
-      "quota": "周年庆活动免费领长期空间（社区实测有人领到 60T）",
+      "quota": "周年庆活动免费领长期空间（规格以活动页为准）",
       "card": "none",
       "url": "https://www.v2ex.com/t/1263466",
       "verified": "2026-12-11",
       "status": "alive",
-      "note": "未独立核实到账规格，活动期有限",
+      "note": "[线索帖] 未独立核实到账规格，活动期有限，领取前看活动页",
       "edge": true
     },
     {
@@ -307,7 +331,7 @@
       "url": "https://www.nodeloc.com/t/121650",
       "verified": "2026-12-10",
       "status": "alive",
-      "note": "须学生身份认证，未独立核实"
+      "note": "[线索帖] 须学生身份认证，未独立核实；入口为社区帖，非官方页，领取前核对官方学生计划页"
     },
     {
       "name": "AWS 新用户赠金",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""免费 AI 额度雷达查询（v0.2）。
+"""免费 AI 额度雷达查询（v0.3）。
 
 数据默认从 GitHub Raw 拉最新 entries.json（本地缓存 6 小时），
 拉取失败回退到仓库内 data/entries.json 并明示数据日期——
@@ -22,7 +22,8 @@ import argparse, json, os, sys, time, urllib.request
 REMOTE = "https://raw.githubusercontent.com/erick-hj010/free-ai-radar/main/data/entries.json"
 CACHE_TTL = 6 * 3600
 CARD = {"none": "免绑卡", "card": "绑卡", "paid": "付费订阅内含", "unknown": "绑卡未核实"}
-UA = {"User-Agent": "free-ai-radar/0.2"}
+UA = {"User-Agent": "free-ai-radar/0.3"}
+CAT_ORDER = {"API额度": 0, "限时窗口": 1, "算力": 2, "云服务": 3, "域名": 4}
 
 
 def local_path():
@@ -34,12 +35,12 @@ def cache_path():
     return os.path.join(base, "free-ai-radar", "entries.json")
 
 
-def load(offline=False):
+def load(offline=False, refresh=False):
     """返回 (data, 来源说明)。远程优先，缓存兜底，最后本地文件。"""
     if not offline:
         cp = cache_path()
         try:
-            if os.path.exists(cp) and time.time() - os.path.getmtime(cp) < CACHE_TTL:
+            if not refresh and os.path.exists(cp) and time.time() - os.path.getmtime(cp) < CACHE_TTL:
                 with open(cp, encoding="utf-8") as f:
                     return json.load(f), "远程数据缓存（6 小时内）"
         except Exception:
@@ -62,7 +63,7 @@ def load(offline=False):
         return json.load(f), "本地数据（可能不是最新）"
 
 
-def live_openrouter():
+def live_openrouter(limit=0):
     """活体探针：OpenRouter 公开 models 接口，无需 key。"""
     url = "https://openrouter.ai/api/v1/models"
     try:
@@ -84,7 +85,7 @@ def live_openrouter():
 
     free = [m for m in models if is_free(m)]
     print(f"OpenRouter 实时探针：共 {len(models)} 个模型，其中免费 {len(free)} 个（{time.strftime('%Y-%m-%d %H:%M')} 拉取）")
-    for m in sorted(free, key=lambda x: x["id"]):
+    for m in sorted(free, key=lambda x: x["id"])[:limit or None]:
         ctx = m.get("context_length")
         print(f"  {m['id']}  上下文 {ctx:,}" if ctx else f"  {m['id']}")
     print("注：免费模型有日限额，清单实时轮换，以上为此刻接口返回。")
@@ -101,11 +102,16 @@ def env_template(entries, keyword):
             print(f"  {c}")
         return 1
     for e in hits:
-        var = "".join(ch if ch.isalnum() else "_" for ch in e["name"].split("（")[0].split()[0]).upper()
+        var = e.get("env_prefix") or "".join(
+            ch if ch.isascii() and ch.isalnum() else "_"
+            for ch in e["name"].split("（")[0].split()[0]).upper().strip("_") or "API"
         print(f"# {e['name']}（{CARD[e['card']]}，核实 {e['verified']}）入口：{e['url']}")
         print(f"{var}_API_KEY=sk-在这里填你领到的key")
         print(f"{var}_BASE_URL={e['base_url']}")
-        print(f"{var}_MODEL=在这里填模型名")
+        if e.get("api_style") == "proprietary":
+            print(f"# 注：该服务为自有接口，非 OpenAI 兼容格式，按其官方文档调用")
+        else:
+            print(f"{var}_MODEL=在这里填模型名")
         print()
     print("# 把上面三行填好贴进 .env 即可；key 去入口注册领取，本仓库不提供任何 key。")
     return 0
@@ -123,37 +129,43 @@ def main():
     ap.add_argument("--env", metavar="关键词", help="输出匹配 API 条目的 .env 配置片段")
     ap.add_argument("--sort", choices=["date", "card"], default="card")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--all", action="store_true", help="含已失效与边缘条目")
+    ap.add_argument("--all", action="store_true", help="含已失效/已过期与边缘条目（绑卡隔离仍生效）")
+    ap.add_argument("--refresh", action="store_true", help="绕过 6 小时缓存，强制拉远程最新数据")
+    ap.add_argument("--limit", type=int, default=0, help="--live 时最多列几条")
     a = ap.parse_args()
 
     if a.live:
-        return live_openrouter()
+        return live_openrouter(a.limit)
 
-    data, source = load(offline=a.offline)
+    data, source = load(offline=a.offline, refresh=a.refresh)
     es = data["entries"]
 
     if a.env:
         return env_template(es, a.env)
 
     if not a.all:
-        es = [e for e in es if e["status"] == "alive"]
+        today = time.strftime("%Y-%m-%d")
+        es = [e for e in es if e["status"] == "alive" and not (e.get("expires") and e["expires"] < today)]
         if not a.edge:
             es = [e for e in es if not e.get("edge")]
     # 绑卡默认隔离：默认只出免绑卡
     if a.card:
-        es = [e for e in es if e["card"] == "card"]
+        es = [e for e in es if e["card"] in ("card", "unknown")]
     elif not a.include_card:
         es = [e for e in es if e["card"] == "none"]
     if a.cat:
         es = [e for e in es if e["cat"] == a.cat]
+        if not es and not a.edge:
+            print(f"提示：「{a.cat}」在当前过滤下 0 条，可加 --edge（含边缘分类）或 --include-card 再试。", file=sys.stderr)
     if a.sort == "date":
         es.sort(key=lambda e: e["verified"], reverse=True)
     else:
         order = {"none": 0, "unknown": 1, "card": 2, "paid": 3}
-        es.sort(key=lambda e: (order[e["card"]], e["verified"]))
+        es.sort(key=lambda e: (order[e["card"]], CAT_ORDER.get(e["cat"], 9),
+                               [-ord(c) for c in e["verified"]]))
 
     if a.json:
-        print(json.dumps(es, ensure_ascii=False, indent=2))
+        print(json.dumps({"updated": data["updated"], "source": source, "count": len(es), "entries": es}, ensure_ascii=False, indent=2))
         return 0
     print(f"数据更新：{data['updated']}（{source}）｜命中 {len(es)} 条")
     if not a.include_card and not a.card:
@@ -161,7 +173,7 @@ def main():
     for e in es:
         print(f"\n[{CARD[e['card']]}][{e['cat']}] {e['name']}")
         print(f"  额度：{e['quota']}")
-        print(f"  入口：{e['url']}｜核实：{e['verified']}｜状态：{e['status']}")
+        print(f"  入口：{e['url']}｜核实：{e['verified']}｜状态：{e['status']}" + (f"｜截止：{e['expires']}" if e.get("expires") else ""))
         if e.get("base_url"):
             print(f"  API 地址：{e['base_url']}（--env 可生成配置片段）")
         if e.get("risk"):
