@@ -11,7 +11,7 @@ description: 查询当前可领的免费 AI 额度/免费云资源：默认只�
 
 ## 怎么查
 
-查询脚本在本技能目录的 `scripts/query.py`（纯标准库）。**先定位脚本**：用你读到的这份 SKILL.md 的绝对路径推导技能目录 `SKILL_DIR`，一律以 `python3 "$SKILL_DIR/scripts/query.py"` 调用，不要假设当前工作目录在技能目录里，也不要为了查数据去 clone 仓库污染主人项目。**数据默认从 GitHub Raw 拉最新版**（本地缓存 6 小时，`--refresh` 绕过缓存，拉不到回退技能内 `data/entries.json` 并明示日期），装完不用手动更新：
+查询脚本在本技能目录的 `scripts/query.py`（纯标准库）。**先定位脚本**：用你读到的这份 SKILL.md 的绝对路径推导技能目录 `SKILL_DIR`，一律以 `python3 "$SKILL_DIR/scripts/query.py"` 调用，不要假设当前工作目录在技能目录里，也不要为了查数据去 clone 仓库污染主人项目。**数据默认从 GitHub Raw 拉最新版**（本地缓存 6 小时，`--refresh` 绕过缓存，拉不到回退技能内 `data/entries.json` 并明示日期），装完不用手动更新（回退本地数据可能过期，须把来源与日期报给主人，条目政策以领取页为准）：
 
 ```bash
 python3 "$SKILL_DIR/scripts/query.py"                  # 默认：只看免绑卡存活条目

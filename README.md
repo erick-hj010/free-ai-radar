@@ -80,7 +80,7 @@ git clone https://github.com/erick-hj010/free-ai-radar.git
 
 ## 怎么用
 
-有智能体：把本仓库链接发给它，说「查一下现在有哪些免绑卡的免费 AI 额度」，它会读 SKILL.md 并跑查询脚本。数据默认从 GitHub 拉最新版，装完不用手动更新也不会查到死清单。
+有智能体：把本仓库链接发给它，说「查一下现在有哪些免绑卡的免费 AI 额度」，它会读 SKILL.md 并跑查询脚本。数据默认从 GitHub 拉最新版（本地缓存 6 小时），装完不用手动更新；拉取失败会回退到仓内数据并明示来源与日期——回退数据可能过期，条目是否仍符合厂商当前政策以领取页为准。
 
 没智能体：直接跑脚本（纯 Python 标准库，无依赖）：
 
@@ -93,7 +93,7 @@ python3 scripts/query.py --offline        # 强制本地数据
 python3 scripts/query.py --json           # 机器可读输出
 ```
 
-数据在 `data/entries.json`（单一数据源，上面的表格由它自动生成），自己写脚本接也行。入口链接每日由 GitHub Action 自动探活。
+数据在 `data/entries.json`（单一数据源，上面的表格由它自动生成），自己写脚本接也行。入口链接每日由 GitHub Action（`.github/workflows/link-check.yml`）自动探活，只查链接可达性、不核额度政策。
 
 ## 纪律
 

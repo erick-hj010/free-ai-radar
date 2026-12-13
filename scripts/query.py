@@ -3,7 +3,7 @@
 
 数据默认从 GitHub Raw 拉最新 entries.json（本地缓存 6 小时），
 拉取失败回退到仓库内 data/entries.json 并明示数据日期——
-装完 skill 不更新也不会查到一周前的死清单。
+远程拉取失败时回退本地数据并明示来源与日期，不保证条目仍符合厂商当前政策。
 
 用法:
   python3 scripts/query.py                  # 默认：只看免绑卡存活条目（绑卡区默认隔离）
@@ -58,9 +58,29 @@ def load_file(path):
         return parse_data(f.read())
 
 
+REQUIRED_ENTRY_FIELDS = ("name", "cat", "quota", "card", "url", "verified", "status")
+
+
 def valid_data(data):
-    """远程/缓存数据采信前的结构校验：必须是带 entries 列表的对象。"""
-    return isinstance(data, dict) and isinstance(data.get("entries"), list)
+    """远程/缓存数据采信前的结构校验。
+
+    不只查 entries 是列表：条目字段缺失/类型错误会在过滤、排序、格式化时
+    崩掉整次查询，脏远程数据应在此被拒并回退本地，而不是采信后抛栈。
+    """
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+        return False
+    if not isinstance(data.get("updated"), str):
+        return False
+    for e in data["entries"]:
+        if not isinstance(e, dict):
+            return False
+        if any(not isinstance(e.get(k), str) for k in REQUIRED_ENTRY_FIELDS):
+            return False
+        if e["card"] not in CARD:
+            return False
+        if e.get("expires") is not None and not isinstance(e["expires"], str):
+            return False
+    return True
 
 
 def load(offline=False, refresh=False):
@@ -80,7 +100,7 @@ def load(offline=False, refresh=False):
                 raw = r.read()
             data = parse_data(raw)
             if not valid_data(data):
-                raise ValueError("远程数据缺少 entries 列表")
+                raise ValueError("远程数据结构无效")
             try:
                 os.makedirs(os.path.dirname(cp), exist_ok=True)
                 fd, tmp = tempfile.mkstemp(dir=os.path.dirname(cp), prefix=".entries-", suffix=".tmp")

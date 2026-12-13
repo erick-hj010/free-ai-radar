@@ -129,6 +129,26 @@ class Load(RadarCase):
         self.assertEqual(self.capture(self.query.load)[0], data(entry()))
         self.assertFalse(self.cache.exists())
 
+    def test_remote_dirty_entries_fall_back_without_caching(self):
+        dirty = [None, 'x', {'name': '缺字段'}, entry(card='bogus'),
+                 entry(expires=20261231), entry(verified=None)]
+        for row in dirty:
+            with self.subTest(row=row):
+                self.http.return_value = response(data(row))
+                self.assertEqual(self.capture(self.query.load)[0], data(entry()))
+                self.assertFalse(self.cache.exists())
+
+    def test_remote_missing_updated_falls_back(self):
+        payload = data(entry('远程'))
+        del payload['updated']
+        self.http.return_value = response(payload)
+        self.assertEqual(self.capture(self.query.load)[0], data(entry()))
+        self.assertFalse(self.cache.exists())
+
+    def test_dirty_cache_is_not_trusted(self):
+        self.seed(text=json.dumps(data({'name': '缺字段'})))
+        self.assertEqual(self.query.load()[0], self.remote)
+
     def test_concurrent_refresh_publishes_whole_document(self):
         opened, release = Event(), Event()
         original = open

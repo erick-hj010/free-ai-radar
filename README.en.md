@@ -80,7 +80,7 @@ git clone https://github.com/erick-hj010/free-ai-radar.git
 
 ## Usage
 
-With an agent, share this repository and ask it to check current no-card AI credits. It reads SKILL.md and runs the query script. It fetches fresh data from GitHub by default without a manual update.
+With an agent, share this repository and ask it to check current no-card AI credits. It reads SKILL.md and runs the query script. It fetches fresh data from GitHub by default (6-hour local cache) without a manual update; if fetching fails it falls back to the bundled data and states the source and date — fallback data may be stale, and whether an offer still matches the vendor's current policy is decided by the claim page.
 
 Without an agent, run the standard-library Python script:
 
@@ -93,7 +93,7 @@ python3 scripts/query.py --offline        # 强制本地数据
 python3 scripts/query.py --json           # 机器可读输出
 ```
 
-Data lives in `data/entries.json`, the single source used to render the table. You can also read the data from your own scripts. GitHub Actions checks entry links daily.
+Data lives in `data/entries.json`, the single source used to render the table. You can also read the data from your own scripts. GitHub Actions (`.github/workflows/link-check.yml`) checks entry links daily — link reachability only, not offer policy.
 
 ## Rules
 
