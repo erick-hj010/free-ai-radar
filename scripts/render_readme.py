@@ -74,8 +74,8 @@ def main():
     readme_path = os.path.join(ROOT, "README.md")
     with open(readme_path, encoding="utf-8") as f:
         readme = f.read()
-    if START not in readme or END not in readme:
-        print("README.md 缺少 RADAR 标记区段", file=sys.stderr)
+    if START not in readme or END not in readme or readme.index(START) > readme.index(END):
+        print("README.md 缺少 RADAR 标记区段（或标记顺序颠倒）", file=sys.stderr)
         return 1
     pre, rest = readme.split(START, 1)
     _, post = rest.split(END, 1)

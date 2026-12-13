@@ -2,6 +2,14 @@
 
 每次升级写清改了什么、修了什么 bug。
 
+## v0.3.1 — 2026-12-14（审查修复 + 测试补齐）
+
+- **query.py 修 bug**：`--limit` 负数直接报错（原先负切片输出近乎全表）；`--offline --live` 冲突参数拒绝执行（原先离线承诺下仍联网探针）；远程/缓存数据采信前校验 `entries` 结构，坏数据回退本地且不落缓存（原先 `{}` 会污染缓存并让后续查询崩）；缓存改临时文件 + 原子替换发布，并发刷新不再写出半截 JSON；探针遇 `data: null` 受控报错返回 1、数字型 0 价格正确识别为免费、脏条目跳过；`--env` 自有接口只出两行时不再提示「上面三行」。
+- **render_readme.py**：RADAR 标记顺序颠倒时受控报错（原先抛 ValueError 堆栈）。
+- **query.py 重构**：抽 `parse_data/load_file/filter_expired/filter_entries/sort_entries/format_json/format_text`，8 组 CLI 输出与重构前逐字节一致。
+- **测试**：新增 `tests/` 99 项离线用例（原 7 项预期失败随本版修复全部转正）。
+- **英日 README**：新增 README.en.md / README.ja.md（速查表为 2026-12-13 快照译文，数据刷新目前只自动渲染中文版，译表需手动同步）。
+
 ## v0.3.0 — 2026-12-13（第二轮外部审核后修改）
 
 - **过期条目清理**：Qoder MiniMax M4（12-12 止）标失效；限时条目新增 `expires` 截止字段，`query.py` 与 README 渲染自动过滤已过期条目；SubQ 标明 12-13 今日截止。
