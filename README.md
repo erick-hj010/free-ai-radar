@@ -16,7 +16,7 @@ npx skills add erick-hj010/free-ai-radar
 
 <!-- RADAR:START -->
 
-## 免绑卡速查表（2026-12-13 更新，共 22 条）
+## 免绑卡速查表（2026-12-14 更新，共 21 条）
 
 | 名称 | 额度 | 类型 | 注意 | 核实日期 | 入口 |
 |---|---|---|---|---|---|
@@ -33,7 +33,6 @@ npx skills add erick-hj010/free-ai-radar
 | 超算互联网 SCNet | 每日 30M Token（限指定模型）+ 新人 1 亿 Token + 新人每日 3 条免费视频生成 | API额度 | 须实名认证；每日额度锁客户端内、不能导出 key | 2026-12-08 | [领取](https://www.scnet.cn) |
 | Codex 美加大学生 $100 额度 | 美加在读大学生认证后领 $100 Codex 额度 | 限时窗口 | [线索帖] 须学生身份认证，未独立核实；入口为社区帖，非官方页，领取前核对官方学生计划页 | 2026-12-10 | [领取](https://www.nodeloc.com/t/121650) |
 | TRAE 中国版 MiniMax-M4 限免 | 2026-12-09 至 12-16 新注册账号登录桌面端限时免费使用 MiniMax-M4 | 限时窗口 | 官方社区帖核实；客户端内额度，不能导出 key | 2026-12-09 | [领取](https://forum.trae.cn/t/topic/610660) |
-| SubQ Savant 注册送 $15 | 注册送 $15 credit，免费时段至 2026-12-13；4M 上下文推理模型 subq-savant-1.4 | 限时窗口 | 实测注册到账、全程未绑卡；官网地址以搜索 Subquadratic 为准；免费时段 2026-12-13 截止，今日最后一天 | 2026-12-08 | [领取](https://subquadratic.ai) |
 | Merry Shipmas 黑客松送 $100 OpenAI 额度 | 2026-12-12 至 12-19 线上黑客松，报名参加者每人 $100 OpenAI API 额度，不抽奖不限名次 | 限时窗口 | 官网说法双源佐证；额度发放方式/到账截至核实日无人确认，带活口；活动 2026-12-12 至 12-19，报名后额度到账未确认 | 2026-12-08 | [领取](https://linux.do/t/topic/3321690) |
 | Hugging Face Spaces / ZeroGPU | 免费账号 ZeroGPU 每日约 5 分钟 GPU 时长（实测口径），大量公开 Space 免费用 | 算力 | 免绑卡；ZeroGPU 时长按账号与时段浮动 | 2026-12-11 | [领取](https://huggingface.co/spaces) |
 | Kaggle GPU | T4 x2 每周 30 小时 GPU + TPU 每周 20 小时（手机验证后） | 算力 | 免绑卡，需手机号验证；适合干净的训练/推理活 | 2026-12-11 | [领取](https://www.kaggle.com) |

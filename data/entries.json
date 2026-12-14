@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "count": 32,
   "entries": [
     {
@@ -241,8 +241,8 @@
       "card": "none",
       "url": "https://subquadratic.ai",
       "verified": "2026-12-08",
-      "status": "alive",
-      "note": "实测注册到账、全程未绑卡；官网地址以搜索 Subquadratic 为准；免费时段 2026-12-13 截止，今日最后一天",
+      "status": "dead",
+      "note": "实测注册到账、全程未绑卡；免费时段已于 2026-12-13 结束，2026-12-14 标失效",
       "expires": "2026-12-13"
     },
     {

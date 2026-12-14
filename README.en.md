@@ -16,7 +16,7 @@ Ask it to “check current free AI credits that do not require a card.” Data d
 
 <!-- RADAR:START -->
 
-## No-card quick reference (updated 2026-12-13; 22 entries)
+## No-card quick reference (updated 2026-12-14; 21 entries)
 
 | Name | Allowance | Category | Notes | Checked | Link |
 |---|---|---|---|---|---|
@@ -33,7 +33,6 @@ Ask it to “check current free AI credits that do not require a card.” Data d
 | SCNet | 30M tokens/day on selected models. New users get 100M tokens and 3 free videos/day. | API credits | Identity verification required. Daily allowance is app-only with no exportable key. | 2026-12-08 | [Details](https://www.scnet.cn) |
 | $100 Codex student credits | $100 for verified current university students in the US and Canada. | Limited time | Community lead only. Student verification required. Check the official student program before claiming. Unconfirmed independently. | 2026-12-10 | [Details](https://www.nodeloc.com/t/121650) |
 | TRAE China MiniMax-M4 promotion | New accounts signing in on desktop get free MiniMax-M4 access from 2026-12-09 through 12-16. | Limited time | Checked against the official community post. App only, no key export. | 2026-12-09 | [Details](https://forum.trae.cn/t/topic/610660) |
-| SubQ Savant $15 signup grant | $15 credit on signup. Free period through 2026-12-13. The subq-savant-1.4 reasoning model has a 4M context window. | Limited time | The project received credit without a card. Search for Subquadratic to confirm the official site. The last day was the snapshot date, 2026-12-13. | 2026-12-08 | [Details](https://subquadratic.ai) |
 | Merry Shipmas hackathon — $100 OpenAI credits | Online event 2026-12-12 through 12-19. Advertised $100 OpenAI API credits per registrant regardless of ranking, with no lottery. | Limited time | Two sources support the announcement. As of the check date, distribution details and actual receipt after registration remained unconfirmed. | 2026-12-08 | [Details](https://linux.do/t/topic/3321690) |
 | Hugging Face Spaces / ZeroGPU | About 5 GPU minutes/day observed on free accounts and many free public Spaces. | Compute | No card. ZeroGPU time varies by account and time of day. | 2026-12-11 | [Details](https://huggingface.co/spaces) |
 | Kaggle GPU | After phone verification, T4 x2 for 30 GPU hours/week and 20 TPU hours/week. | Compute | No card. Phone verification required. Suitable for legitimate training and inference. | 2026-12-11 | [Details](https://www.kaggle.com) |

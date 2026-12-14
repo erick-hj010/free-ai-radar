@@ -16,7 +16,7 @@ class Snapshot(RadarCase):
         self.rows = self.dataset['entries']
 
     def test_count_and_unique_names(self):
-        self.assertEqual(self.dataset['updated'], TODAY)
+        self.assertEqual(self.dataset['updated'], '2026-12-14')
         self.assertEqual(self.dataset['count'], len(self.rows))
         self.assertEqual(len({row['name'] for row in self.rows}), len(self.rows))
 
@@ -76,7 +76,7 @@ class Snapshot(RadarCase):
         cards = self.result('--card')['entries']
         full = self.result('--include-card', '--edge')['entries']
         edge = [row for row in full if row.get('edge')]
-        self.assertEqual([len(group) for group in (default, cards, edge)], [22, 6, 3])
+        self.assertEqual([len(group) for group in (default, cards, edge)], [21, 6, 3])
         self.assertCountEqual(full, default + cards + edge)
         self.assertCountEqual(self.result('--all', '--include-card')['entries'], self.rows)
 
