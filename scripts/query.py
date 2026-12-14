@@ -80,6 +80,8 @@ def valid_data(data):
             return False
         if e.get("expires") is not None and not isinstance(e["expires"], str):
             return False
+        if e.get("env_prefix") is not None and not isinstance(e["env_prefix"], str):
+            return False
     return True
 
 
