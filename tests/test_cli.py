@@ -31,6 +31,11 @@ class QueryCLI(RadarCase):
     def test_include_card_order(self):
         self.assertEqual(self.names('--include-card'), ['today', 'cloud', 'unknown', 'card', 'paid'])
 
+    def test_no_card_conflicts_with_card_flags(self):
+        for args in (('--no-card', '--include-card'), ('--no-card', '--card')):
+            self.assertEqual(self.cli('--offline', *args), 2)
+            self.assertIn('--no-card', self.err.getvalue())
+
     def test_card_priority(self):
         self.assertEqual(self.names('--card', '--include-card'), ['unknown', 'card'])
 

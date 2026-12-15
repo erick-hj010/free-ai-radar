@@ -262,6 +262,8 @@ def main():
         ap.error("--limit 必须为非负整数")
     if a.offline and a.live:
         ap.error("--offline 与 --live 不能同时使用（--live 必然联网）")
+    if a.no_card and (a.include_card or a.card):
+        ap.error("--no-card 与 --include-card/--card 不能同时使用（只看免绑卡就单用 --no-card 或不加参数）")
 
     if a.live:
         return live_openrouter(a.limit)
